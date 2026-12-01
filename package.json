@@ -1,16 +1,16 @@
 {
-  "name": "electron-sample",
+  "name": "electron-example",
   "version": "1.0.0",
-  "description": "Sample Electron application demonstrating the Bright Data SDK API",
+  "description": "Example Electron application demonstrating automated BrightSDK install and full SDK API",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "build": "electron-builder --win --x64",
-    "postinstall": "electron-rebuild"
+    "postinstall": "node scripts/download-brd-sdk.js && electron-rebuild"
   },
   "build": {
-    "appId": "win_brightdata.electron_sample_app",
-    "productName": "BRD SDK Sample App",
+    "appId": "win_brightdata.electron_example_app",
+    "productName": "BRD SDK Example App",
     "win": {
       "target": "nsis"
     },

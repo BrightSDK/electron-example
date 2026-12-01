@@ -1,6 +1,6 @@
-# Bright Data SDK – Electron Sample App
+# Bright Data SDK – Electron Example App
 
-A minimal but complete Electron application that demonstrates how to integrate and use the [Bright Data](https://brightdata.com) SDK in a desktop app. It covers every public API method, the consent customisation surface, and all SDK-emitted events.
+A minimal but complete Electron application that demonstrates how to integrate and use the [Bright Data](https://brightdata.com) SDK in a desktop app, including automated SDK download via [bright-sdk-downloader-rs](https://github.com/BrightSDK/bright-sdk-downloader-rs). It covers every public API method, the consent customisation surface, and all SDK-emitted events.
 
 ---
 
@@ -32,7 +32,26 @@ The app initialises the Bright Data SDK at startup and exposes its full function
 | npm | 9 or later |
 | Electron | 29 |
 | Visual Studio Build Tools | 2019 or later (for native addon build) |
-| Bright Data SDK |
+| Bright Data SDK | (downloaded automatically by `npm install`) |
+
+### API Key
+
+The automated SDK download requires a BrightSDK API key set as an environment variable **before** running `npm install`:
+
+1. Open [BrightSDK CP → API Keys](https://bright-sdk.com/cp/settings/company_profile#api_keys)
+2. Click **+ Add**, give it a name, set an expiration, click **Generate key**, and copy it immediately (shown only once)
+3. Set the environment variable:
+
+   **Windows (PowerShell):**
+   ```powershell
+   $env:SDK_API_KEY = "<your-api-key>"
+   ```
+   **Windows (CMD):**
+   ```cmd
+   set SDK_API_KEY=<your-api-key>
+   ```
+
+> Full step-by-step guide with screenshots: [Obtaining an API Key](https://brightsdk.github.io/bright-sdk-downloader-rs/obtain-api-key.html)
 
 The native addon (`brd-sdk`) uses the **N-API**, so it does not need to be rebuilt for every new Electron or Node.js version.
 
@@ -41,8 +60,8 @@ The native addon (`brd-sdk`) uses the **N-API**, so it does not need to be rebui
 ## Getting Started
 
 ```bash
-# 1. Install dependencies and rebuild the native addon for Electron
-cd electron-sample
+# 1. Install dependencies, download BrightSDK DLLs, and rebuild the native addon
+cd electron-example
 npm install
 
 # 2. Run the app
@@ -53,7 +72,9 @@ npm run start
 ## Project Structure
 
 ```
-electron-sample/
+electron-example/
+├── scripts/
+│   └── download-brd-sdk.js  # Fetches bright-sdk-downloader binary + runs fetch -p win
 ├── main.js          # Main process – BrowserWindow + SDK init
 ├── ipc.js           # IPC handlers that call into the native addon
 ├── preload.js       # contextBridge – exposes sdkApi to the renderer

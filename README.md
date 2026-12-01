@@ -74,7 +74,7 @@ npm run start
 ```
 electron-example/
 ├── scripts/
-│   └── download-brd-sdk.js  # Fetches bright-sdk-downloader binary + runs fetch -p win
+│   └── download-brd-sdk.js  # Fetches the pinned bright-sdk-downloader binary (SHA-256 checked) + runs fetch -p win
 ├── main.js          # Main process – BrowserWindow + SDK init
 ├── ipc.js           # IPC handlers that call into the native addon
 ├── preload.js       # contextBridge – exposes sdkApi to the renderer
@@ -103,7 +103,7 @@ await brd_sdk.init(appId, options);
 | `options.logo_link` | `string` | URL of your app's logo, shown on the consent screen. |
 | `options.skip_consent` | `boolean` | When `true`, the consent dialog is never shown automatically. Pass `true` when you want to show the consent screen at a different point, e.g. after the user sees an ad or spends some time in the app.|
 
-`init()` returns a Promise. On success it resolves; on failure it rejects with an error message. The sample app relays these outcomes to the renderer via `sdk:ready` / `sdk:init_error` IPC events.
+`init()` returns a Promise. On success it resolves; on failure it rejects with an error message. The example app relays these outcomes to the renderer via `sdk:ready` / `sdk:init_error` IPC events.
 
 ---
 

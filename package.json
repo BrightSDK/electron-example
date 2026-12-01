@@ -9,8 +9,8 @@
     "postinstall": "node scripts/download-brd-sdk.js && electron-rebuild"
   },
   "build": {
-    "appId": "win_brightdata.electron_example_app",
-    "productName": "BRD SDK Example App",
+    "appId": "win_brightdata.electron_sample_app",
+    "productName": "BRD SDK Sample App",
     "win": {
       "target": "nsis"
     },

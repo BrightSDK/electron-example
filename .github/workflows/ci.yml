@@ -1,0 +1,27 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    syntax:
+        name: Syntax check
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '20'
+            - name: node --check on all JS files
+              run: |
+                  set -e
+                  for f in $(git ls-files '*.js'); do
+                      echo "check $f"
+                      node --check "$f"
+                  done

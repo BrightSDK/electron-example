@@ -1,6 +1,6 @@
 {
   "name": "electron-example",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Example Electron application demonstrating automated BrightSDK install and full SDK API",
   "main": "main.js",
   "scripts": {

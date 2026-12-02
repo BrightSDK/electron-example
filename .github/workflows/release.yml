@@ -1,0 +1,30 @@
+name: Release
+
+on:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        name: GitHub release
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Tag must match package.json
+              run: |
+                  v=$(node -p "require('./package.json').version")
+                  if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+                      echo "tag $GITHUB_REF_NAME does not match package.json version $v"
+                      exit 1
+                  fi
+
+            - name: Create the release
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: >-
+                  gh release create "$GITHUB_REF_NAME"
+                  --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

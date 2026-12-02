@@ -1,5 +1,10 @@
 # Bright Data SDK – Electron Example App
 
+[![CI](https://github.com/BrightSDK/electron-example/actions/workflows/ci.yml/badge.svg)](https://github.com/BrightSDK/electron-example/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/BrightSDK/electron-example/actions/workflows/codeql.yml/badge.svg)](https://github.com/BrightSDK/electron-example/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/BrightSDK/electron-example?color=3ECF8E)](https://github.com/BrightSDK/electron-example/releases/latest)
+[![Tag](https://img.shields.io/github/v/tag/BrightSDK/electron-example?color=3ECF8E&label=tag)](https://github.com/BrightSDK/electron-example/tags)
+
 A minimal but complete Electron application that demonstrates how to integrate and use the [Bright Data](https://brightdata.com) SDK in a desktop app, including automated SDK download via [bright-sdk-downloader-rs](https://github.com/BrightSDK/bright-sdk-downloader-rs). It covers every public API method, the consent customisation surface, and all SDK-emitted events.
 
 ---

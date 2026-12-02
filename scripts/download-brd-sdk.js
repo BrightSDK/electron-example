@@ -35,27 +35,32 @@ function download(url, dest)
 {
     return new Promise((resolve, reject) => {
         fs.mkdirSync(path.dirname(dest), {recursive: true});
-        const file = fs.createWriteStream(dest);
-        const follow = (u) => {
+        const follow = (u, hops) => {
+            if (hops > 5)
+                return reject(new Error('too many redirects'));
             https.get(u, {headers: {'User-Agent': 'electron-example-setup'}},
                 (res) => {
                     if (res.statusCode >= 300 && res.statusCode < 400 &&
                         res.headers.location)
                     {
-                        file.destroy();
-                        return follow(res.headers.location);
+                        res.resume();
+                        return follow(new URL(res.headers.location, u).href,
+                            hops + 1);
                     }
                     if (res.statusCode !== 200)
                     {
-                        reject(new Error(`HTTP ${res.statusCode} for ${u}`));
-                        return;
+                        res.resume();
+                        return reject(new Error(
+                            `HTTP ${res.statusCode} for ${u}`));
                     }
+                    const file = fs.createWriteStream(dest);
                     res.pipe(file);
                     file.on('finish', () => file.close(resolve));
                     file.on('error', reject);
-                });
+                    res.on('error', reject);
+                }).on('error', reject);
         };
-        follow(url);
+        follow(url, 0);
     });
 }
 

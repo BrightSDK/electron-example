@@ -36,7 +36,7 @@ async function init_sdk() {
                 app_path:     app.isPackaged
                                 ? path.dirname(app.getPath('exe'))
                                 : path.join(__dirname, 'brd_sdk_dist'),
-                app_name:     'BRD SDK Sample App',
+                app_name:     'BRD SDK Example App',
                 logo_link:    'https://brightdata.com/logo.png',
                 skip_consent: false,
             }

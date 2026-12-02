@@ -10,7 +10,7 @@
   },
   "build": {
     "appId": "win_brightdata.electron_sample_app",
-    "productName": "BRD SDK Sample App",
+    "productName": "BRD SDK Example App",
     "win": {
       "target": "nsis"
     },
@@ -29,7 +29,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "brd-sdk": "github:BrightSDK/electron-plugin"
+    "brd-sdk": "github:BrightSDK/electron-plugin#v1.1.0"
   },
   "devDependencies": {
     "@electron/rebuild": "^4.0.3",

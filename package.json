@@ -29,7 +29,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "brd-sdk": "github:BrightSDK/electron-plugin#v1.2.0"
+    "brd-sdk": "github:BrightSDK/electron-plugin#v1.0.1"
   },
   "devDependencies": {
     "@electron/rebuild": "^4.0.3",

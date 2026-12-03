@@ -22,9 +22,9 @@ if (!process.env.SDK_API_KEY)
     process.exit(1);
 }
 
-const DOWNLOADER_VERSION = '2.0.0';
+const DOWNLOADER_VERSION = '2.0.2';
 const BINARY_SHA256 =
-    '60202dc247a5467d3ac691cdcc241ebe99704855b59a1e0fc1975e88ff6f56bf';
+    '79b5183da01321dbe41236ec8a820615f04dc05bab1ce0e4f257c7ed617d86e2';
 const BINARY_URL = 'https://github.com/BrightSDK/bright-sdk-downloader-rs' +
     `/releases/download/${DOWNLOADER_VERSION}/bright-sdk-downloader-win-x64.exe`;
 const BIN_DIR = path.join(__dirname, '..', '.brd-sdk-tools');

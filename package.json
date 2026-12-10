@@ -32,8 +32,8 @@
     "brd-sdk": "github:BrightSDK/electron-plugin#v1.2.0"
   },
   "devDependencies": {
-    "@electron/rebuild": "^4.0.3",
+    "@electron/rebuild": "^4.2.1",
     "electron": "^29.0.0",
-    "electron-builder": "^26.8.1"
+    "electron-builder": "^26.18.0"
   }
 }
